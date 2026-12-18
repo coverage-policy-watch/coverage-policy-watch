@@ -21,11 +21,13 @@ the top down.
 
 ## Set up the repository
 
-- [x] Create the GitHub repository, private first: coverage-policy-watch/coverage-policy-watch (December 17, 2026). The daily `watch` workflow is turned off (`gh workflow enable watch.yml` turns it on); CI is on.
+- [x] Create the GitHub repository, private first: coverage-policy-watch/coverage-policy-watch (December 17, 2026).
 - [x] Make the repository public, so GitHub's free plan can serve Pages (December 17, 2026).
 - [x] Point coveragepolicywatch.org at GitHub Pages (A, AAAA and `www` records in Route 53) and verify the domain for the organization.
 - [x] Set the repository variables `SITE_URL` (`https://coveragepolicywatch.org`), `REPO_URL`, `CONTACT_URL` and `PAGES_ENABLED` (`true`).
-- [x] Turn on GitHub Pages with the source set to GitHub Actions and the custom domain coveragepolicywatch.org. The `pages` workflow publishes from the saved ledger on each push to `main`; the daily `watch` workflow stays off.
+- [x] Turn on GitHub Pages with the source set to GitHub Actions and the custom domain coveragepolicywatch.org. The `pages` workflow publishes from the saved ledger on each push to `main` and after each daily read.
+- [x] Move the daily read to AWS (`ops/README.md`), with the GitHub App `coverage-policy-watch-bot` making the pushes (December 18, 2026).
+- [ ] Confirm the failure-alert subscription: click the link in the "AWS Notification - Subscription Confirmation" email sent to hello@coveragepolicywatch.org.
 - [x] Turn on private vulnerability reporting.
 
 ## Check the content

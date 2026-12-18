@@ -2,17 +2,21 @@ name: pages
 
 # Publishes the website from the ledger that is already saved. It reads no
 # insurer and changes no data: it only builds site/ and deploys it to GitHub
-# Pages. It runs on every push to main (so code and wording changes go live)
-# and whenever the owner presses "Run workflow".
+# Pages. It runs on every push to main (so code and wording changes go live),
+# when the daily read in AWS reports a new ledger on the `data` branch (a
+# `ledger-updated` repository dispatch, see ops/README.md), and whenever the
+# owner presses "Run workflow".
 #
-# The ledger comes from the `data` branch when that branch exists (the daily
-# `watch` workflow writes it there), and otherwise from main.
+# The ledger comes from the `data` branch when that branch exists, and
+# otherwise from main.
 #
 # Nothing deploys unless the PAGES_ENABLED repository variable is 'true'.
 
 on:
   push:
     branches: [main]
+  repository_dispatch:
+    types: [ledger-updated]
   workflow_dispatch: {}
 
 permissions:

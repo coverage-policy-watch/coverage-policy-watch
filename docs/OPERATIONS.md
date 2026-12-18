@@ -13,33 +13,39 @@ Words used here:
 
 ## What the daily run does
 
-The `watch` workflow (`.github/workflows/watch.yml`) runs at 13:23 UTC each
-day. You can also start it by hand from the Actions tab with "Run workflow".
+The daily read runs in the project's AWS account, not on GitHub: a scheduled
+task starts at 13:23 UTC each day. `ops/README.md` says how it is set up and
+how to start it by hand. It runs `ops/daily.sh` from `main`, which:
 
-1. Checks out `main`. This is where the code, `sources.json`, `reviews.json`
-   and `config.json` come from.
-2. Replaces `data/changes.json` and `data/policies.json` with the copies on
+1. Replaces `data/changes.json` and `data/policies.json` with the copies on
    the data branch, if that branch exists. On the very first run it starts
    from the copies on `main`.
-3. Restores the private store from the Actions cache.
-4. Runs `python3 -m policywatch.cli update`. For each policy this:
+2. Restores the private store from a private, versioned S3 bucket. If the
+   bucket holds no copies at all, the run stops rather than rebuild them.
+3. Runs `python3 -m policywatch.cli update`. For each policy this:
    - loads Internet Archive copies if the private store holds none for it;
    - reads the policy from the insurer, honoring `robots.txt` and waiting 1.5
      seconds between requests to one host;
    - stores the copy if it looks like the policy, and records the result
      (`ok`, `suspect`, `blocked` or `failed`).
 
-   Then it adds any new changes to the ledger and writes the site to `site/`.
-5. Stops if `site/index.html` is missing or if a state folder is found inside
-   `site/`.
-6. Runs `health --days 3` and remembers the result.
-7. Commits the two ledger files to the data branch, if they changed.
-8. Saves the private store back to the Actions cache.
-9. If the repository variable `PAGES_ENABLED` is `true`, deploys `site/` to
-   GitHub Pages. If not, attaches `site/` to the run as an artifact that is
-   kept for 7 days.
-10. Last, a separate `health` job fails the run if step 6 found a problem. The
-    ledger and site are already published by then. The red run is the alert.
+   Then it adds any new changes to the ledger.
+4. Runs `health --days 3` and remembers the result.
+5. Commits the two ledger files to the data branch, if they changed, and
+   pushes them as the project's GitHub App (`coverage-policy-watch-bot`), so
+   no person is named on the push.
+6. Saves the private store back to the bucket.
+7. Ends with a failure if step 4 found a problem. A failed run sends an email
+   to the project address. The ledger is already published by then.
+
+After pushing, the task tells GitHub the ledger changed (a `ledger-updated`
+repository dispatch). That starts the `pages` workflow, which builds the site
+from the ledger and deploys it. The `pages` workflow also runs on every push
+to `main`, and can be started by hand from the Actions tab.
+
+The private store never goes to GitHub: not to the repository, not to an
+artifact, and not to the Actions cache. A public repository's cache can be
+read by workflows from pull requests.
 
 One failed policy does not stop the others. A policy that cannot be read keeps
 its last published facts, and the site's front page and policies page say that
@@ -48,10 +54,10 @@ it has not been read and since when.
 ## When `health` fails for a policy
 
 `health` fails when a policy has not been read from the insurer for more than
-3 days, or has never been read. Open the failed run and read the "Policy read
-health" summary of the `watch` job. Each line names a policy and gives the
-detail from the last attempt. The log of the `update` step shows the status
-for every policy.
+3 days, or has never been read. Read the run's log in the log group
+`/coveragepolicywatch/daily`. The lines after `== health` name each policy
+and give the detail from the last attempt. The lines after `== read` show the
+status for every policy.
 
 What each status means:
 
@@ -66,8 +72,8 @@ Steps:
 
 1. Open the policy's address from `sources.json` in a browser.
 2. If the policy loads and looks right, the failure may be passing (a
-   timeout, or the site refusing the runner). Start the workflow by hand once.
-   If it keeps failing only from the runner, the insurer may be refusing
+   timeout, or the site refusing the reader). Start the daily task by hand once.
+   If it keeps failing only from AWS, the insurer may be refusing
    automated readers. Do not work around that. Leave the policy marked as
    unread.
 3. If the address shows an error, a login page, or a different document, the
@@ -88,7 +94,7 @@ Steps:
    `sources.json`. Removing it takes its page off the site but leaves its
    ledger entries and their pages in place.
 
-After a fix lands on `main`, start the workflow by hand and check that the
+After a fix lands on `main`, start the daily task by hand and check that the
 policy reads `ok`.
 
 Note about a new address: links to older copies on change pages are built
@@ -107,12 +113,17 @@ way, write down what happened in `CHANGELOG.md` and in a `note` on the policy.
 
 ## If the private store is lost
 
-The Actions cache can be evicted, and it does not survive deleting the
-repository. Losing it is expected to happen sometimes and is safe.
+The bucket keeps old versions of each file for 30 days, so a bad save can be
+undone by restoring earlier versions. If the store is gone entirely, the daily
+run stops instead of rebuilding it, because a rebuild from the Internet
+Archive takes longer than a scheduled run should and needs checking.
 
-On the next run, `update` finds no stored copies for a policy and loads
-Internet Archive copies for it from the start of the previous calendar year
-on. Then it reads the live policy and compares as usual.
+To rebuild, on your own machine with no `data/state/`, take the ledger from
+the data branch and run `python3 -m policywatch.cli update`. For each policy
+it loads Internet Archive copies from the start of the previous calendar year
+on, then reads the live policy and compares as usual. Copy `data/state/` to
+the bucket's `state/` folder, then check the result as below before the next
+run publishes it.
 
 - Published ledger entries are untouched. `ledger` only adds entries whose key
   it does not hold.
@@ -129,9 +140,8 @@ archive copies captured on other days. Compare the run's new entries with
 recent entries for the same policy. If one is a duplicate, handle it as a
 wrong entry (next section).
 
-To recover on your own machine, run `python3 -m policywatch.cli update`. For
-deeper history than one year, run
-`python3 -m policywatch.cli backfill --since 2024` first.
+For deeper history than one year, run
+`python3 -m policywatch.cli backfill --since 2024` before `update`.
 
 Do not run `ledger --rebuild` to recover. It discards the published ledger and
 recomputes it from whatever the store now holds, which can change or drop
@@ -174,8 +184,8 @@ itself is wrong: a wrong date, edits quoted from the wrong copy, a duplicate.
    `main` that says so in neutral words, so its page explains itself.
 5. Record the correction in `CHANGELOG.md` under "Ledger corrections": the
    key, the date, what was changed, and why.
-6. Start the `watch` workflow by hand. It starts from the edited ledger and
-   publishes the corrected site.
+6. Start the `pages` workflow by hand from the Actions tab. It publishes the
+   corrected site. The next daily run starts from the edited ledger.
 
 If the mistake came from a rule in the code, fix the rule and add a test.
 Fixing the rule does not change entries already published. Old entries are
@@ -201,8 +211,8 @@ to one, take it down first and discuss afterward.
 4. If `reviews.json` has a summary for that key, read it again. A summary is
    the project's own words and normally stays. If it quotes the policy,
    reword it.
-5. Commit, push to the data branch, and start the `watch` workflow by hand.
-   The run renders the site from the edited ledger. The change's page keeps
+5. Commit, push to the data branch, and start the `pages` workflow by hand.
+   It renders the site from the edited ledger. The change's page keeps
    its dates, its edit counts and its links to both copies. Under "Edits to
    coverage wording" it then says the quoted text is not shown. If a person has checked both copies,
    add a summary for the key in `reviews.json` so the page explains itself.
@@ -232,7 +242,7 @@ address to a custom domain.
 2. Change the repository variable `SITE_URL` to the new address, with
    `https://` and no trailing slash. (For local builds the same value is
    `site_url` in `config.json`, or the `SITE_URL` environment variable.)
-3. Start the `watch` workflow by hand.
+3. Start the `pages` workflow by hand.
 4. Check on the new address: the front page, one change page, `feed.xml`,
    `sitemap.xml`, `robots.txt`, and a made-up address to see the 404 page.
 
@@ -255,7 +265,8 @@ it points at the repository.
 
 ## Routine checks
 
-- A red `watch` run means a policy has gone unread. See above.
+- A failure email from the daily task means a policy has gone unread, or the
+  run itself broke. Read the log group `/coveragepolicywatch/daily`.
 - Read each new ledger entry when it appears. If it is a real change to
   coverage wording, check both copies and write a summary in `reviews.json`.
 - When a new entry is only a table that moved, improve the layout rules in
@@ -270,5 +281,5 @@ insurer.
 
 Once the site is public, do not follow it with `ledger --rebuild`, because that
 rewrites published entries. Correct wrong entries one at a time instead. If the
-store on the `data` side was made before a change like this, start the daily
-run by hand after `reread` and compare its new entries with the linked copies.
+store in the bucket was made before a change like this, run `reread` on a
+copy of it, copy it back, start the daily task by hand, and compare its new entries with the linked copies.

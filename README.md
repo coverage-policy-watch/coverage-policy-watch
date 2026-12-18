@@ -246,28 +246,25 @@ you add a regional insurer.
 
 ## How it runs in production
 
-Three GitHub Actions workflows live in `.github/workflows/`.
+The daily read runs in AWS; publishing runs on GitHub.
 
-- `ci.yml` runs on every pull request and every push to `main`. It runs the
-  tests and builds the site from the committed ledger. It reads nothing from
-  any insurer.
-- `pages.yml` runs on every push to `main`, and when started by hand. When
-  `PAGES_ENABLED` is `true` it builds the site from the saved ledger (the
-  `data` branch if it exists, otherwise `main`) and deploys it to GitHub
-  Pages. It reads nothing from any insurer.
-- `watch.yml` runs once a day at 13:23 UTC, and when started by hand. It takes
-  the ledger from the `data` branch, restores `data/state/` from the Actions
-  cache, runs `update`, commits `data/changes.json` and `data/policies.json`
-  to the `data` branch, and saves `data/state/` back to the cache. It never
-  pushes to `main`, and `data/state/` is never committed or uploaded.
+- A scheduled task in the project's AWS account runs `ops/daily.sh` once a
+  day at 13:23 UTC. It takes the ledger from the `data` branch, restores
+  `data/state/` from a private S3 bucket, runs `update`, pushes
+  `data/changes.json` and `data/policies.json` to the `data` branch as the
+  project's GitHub App, and saves `data/state/` back to the bucket. It never
+  pushes to `main`, and `data/state/` never reaches GitHub. A failed run
+  emails the project address. `ops/README.md` describes the setup.
+- `.github/workflows/pages.yml` runs on every push to `main`, when the daily
+  task reports a new ledger, and when started by hand. When the repository variable `PAGES_ENABLED` is
+  `true`, it builds the site from the saved ledger (the `data` branch if it
+  exists, otherwise `main`) and deploys it to GitHub Pages. The repository
+  variables `SITE_URL`, `REPO_URL` and `CONTACT_URL` are passed to the
+  program as environment variables.
+- `.github/workflows/ci.yml` runs on every pull request and every push to
+  `main`. It runs the tests and builds the site from the committed ledger.
 
-When the repository variable `PAGES_ENABLED` is `true`, the daily run deploys
-`site/` to GitHub Pages. Otherwise it attaches the site to the run as an
-artifact and deploys nothing. The repository variables `SITE_URL`, `REPO_URL`
-and `CONTACT_URL` are passed to the program as environment variables.
-
-After publishing, the run fails if `health --days 3` found a policy that has
-not been read. `docs/OPERATIONS.md` says what to do then.
+Neither workflow reads anything from an insurer.
 
 ## Add a policy
 

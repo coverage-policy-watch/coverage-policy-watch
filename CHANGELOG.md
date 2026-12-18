@@ -13,7 +13,10 @@ happened. See `docs/OPERATIONS.md`.
 ### Added
 
 - A `pages` workflow that publishes the site from the saved ledger on every
-  push to `main`, without reading any insurer.
+  push to `main` and after each daily read, without reading any insurer.
+- The daily read runs as a scheduled task in AWS (`ops/`), keeps the private
+  copies in a private bucket, and pushes the ledger as a GitHub App.
+
 - Daily reading of 67 public insurer medical policies on gender-affirming
   care, listed in `sources.json`.
 - Fetching that honors each site's `robots.txt`, waits 1.5 seconds between
@@ -56,3 +59,8 @@ happened. See `docs/OPERATIONS.md`.
 - Project documents: README, contributing guide, security policy, code of
   conduct, operations runbook and launch checklist.
 - `Makefile` and `pyproject.toml`.
+
+### Removed
+
+- The `watch` GitHub Actions workflow. In a public repository its cache of
+  private policy copies could be read by workflows from pull requests.
