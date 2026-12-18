@@ -1,0 +1,15 @@
+# Weekly pull requests that move the pinned GitHub Actions SHAs forward.
+# The project itself has no third-party Python dependencies to update.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    # Wait a week before proposing a brand-new release of an action.
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "ci"

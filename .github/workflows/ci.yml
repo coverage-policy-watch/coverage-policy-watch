@@ -1,0 +1,76 @@
+name: ci
+
+# Runs on every pull request and on every push to main.
+#
+# It checks three things, with no network access to any insurer:
+#   1. the unit tests pass;
+#   2. the website can be built from the ledger in data/*.json;
+#   3. the build actually produced a home page (site/index.html).
+#
+# The project uses only the Python standard library, so there is nothing to
+# pip install. The one outside tool is `pdftotext` (from poppler-utils), which
+# turns policy PDFs into text.
+#
+# The runner comes from the optional CI_RUNS_ON repository variable; when it
+# is unset the job runs on a GitHub-hosted Ubuntu machine.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# One group per commit on a push, one per branch on a pull request, so a new
+# push to a pull request replaces its older run but runs on main never evict
+# each other.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name == 'pull_request' && 'pr' || github.sha }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-latest"') }}
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: install pdftotext (poppler-utils)
+        run: |
+          set -euo pipefail
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+          # On any other runner the tool must already be installed.
+          command -v pdftotext
+          pdftotext -v
+
+      - name: check the Python version
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else "Python 3.12 or newer is required")'
+
+      - name: run the tests
+        run: python3 -m unittest discover -s tests
+
+      - name: build the site from the ledger (no network)
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          REPO_URL: ${{ vars.REPO_URL }}
+          CONTACT_URL: ${{ vars.CONTACT_URL }}
+        run: python3 -m policywatch.cli render
+
+      - name: fail if the home page is missing
+        run: |
+          set -euo pipefail
+          if [ ! -s site/index.html ]; then
+            echo "::error::site/index.html is missing or empty after render"
+            exit 1
+          fi
