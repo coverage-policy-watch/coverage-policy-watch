@@ -828,7 +828,7 @@ def versions_section(policy: dict, mine: list[dict], root: str) -> str:
         )
     first, last = rows[0]["from"][:8], rows[-1]["to"][:8]
     return f"""<section class="versions" aria-labelledby="versions-h"><h2 id="versions-h">Which version on a date?</h2>
-<form class="when" id="when" hidden><label for="when-date">Date</label>
+<form class="when" id="when" hidden><label for="when-date">Date to look up</label>
 <input type="date" id="when-date" min="{first[:4]}-{first[4:6]}-{first[6:]}">
 <p class="answer" id="when-out" role="status" aria-live="polite"></p></form>
 <div class="scroll"><table id="versions"><thead><tr><th scope="col">Dates</th><th scope="col">What the saved copies show</th></tr></thead>
