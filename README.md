@@ -246,11 +246,15 @@ you add a regional insurer.
 
 ## How it runs in production
 
-Two GitHub Actions workflows live in `.github/workflows/`.
+Three GitHub Actions workflows live in `.github/workflows/`.
 
 - `ci.yml` runs on every pull request and every push to `main`. It runs the
   tests and builds the site from the committed ledger. It reads nothing from
   any insurer.
+- `pages.yml` runs on every push to `main`, and when started by hand. When
+  `PAGES_ENABLED` is `true` it builds the site from the saved ledger (the
+  `data` branch if it exists, otherwise `main`) and deploys it to GitHub
+  Pages. It reads nothing from any insurer.
 - `watch.yml` runs once a day at 13:23 UTC, and when started by hand. It takes
   the ledger from the `data` branch, restores `data/state/` from the Actions
   cache, runs `update`, commits `data/changes.json` and `data/policies.json`

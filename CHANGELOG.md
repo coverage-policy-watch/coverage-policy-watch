@@ -12,6 +12,8 @@ happened. See `docs/OPERATIONS.md`.
 
 ### Added
 
+- A `pages` workflow that publishes the site from the saved ledger on every
+  push to `main`, without reading any insurer.
 - Daily reading of 67 public insurer medical policies on gender-affirming
   care, listed in `sources.json`.
 - Fetching that honors each site's `robots.txt`, waits 1.5 seconds between

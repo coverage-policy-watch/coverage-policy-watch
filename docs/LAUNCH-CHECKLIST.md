@@ -22,13 +22,11 @@ the top down.
 ## Set up the repository
 
 - [x] Create the GitHub repository, private first: coverage-policy-watch/coverage-policy-watch (December 17, 2026). The daily `watch` workflow is turned off (`gh workflow enable watch.yml` turns it on); CI is on.
-- [ ] Set the repository variable `SITE_URL` to the public address, with `https://` and no trailing slash.
-- [ ] Set the repository variable `REPO_URL` to the repository's address.
-- [ ] Set the repository variable `CONTACT_URL` to `mailto:hello@coveragepolicywatch.org`, or leave it empty to use `config.json`.
-- [ ] Turn on GitHub Pages with the source set to GitHub Actions.
-- [ ] Optional: set a custom domain for Pages, then update `SITE_URL` to match.
-- [ ] Set the repository variable `PAGES_ENABLED` to `true` when the site should start deploying.
-- [ ] Turn on private vulnerability reporting (Settings, Security).
+- [x] Make the repository public, so GitHub's free plan can serve Pages (December 17, 2026).
+- [x] Point coveragepolicywatch.org at GitHub Pages (A, AAAA and `www` records in Route 53) and verify the domain for the organization.
+- [x] Set the repository variables `SITE_URL` (`https://coveragepolicywatch.org`), `REPO_URL`, `CONTACT_URL` and `PAGES_ENABLED` (`true`).
+- [x] Turn on GitHub Pages with the source set to GitHub Actions and the custom domain coveragepolicywatch.org. The `pages` workflow publishes from the saved ledger on each push to `main`; the daily `watch` workflow stays off.
+- [x] Turn on private vulnerability reporting.
 
 ## Check the content
 
