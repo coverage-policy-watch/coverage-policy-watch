@@ -1033,7 +1033,17 @@ be missing, so the edits may have been made at different times.</p>
 <p>The "About" filter files each change under its policy's subject, and also under hormones or surgery when the quoted
 words that changed name one. That is a word match. It does not mean the rules for that care changed, and a change the
 quotes do not cover can be missed.</p>
+<p>The "Mentions" labels work the same way. A change is labeled with age or minors, letters or assessments, a state,
+or a kind of care, such as top surgery or puberty blockers, when the words that were added or removed name it. The
+words that stayed the same are not counted. A label says the words are there. It does not say whether the change
+widened or narrowed anything.</p>
+<p>Search also takes everyday words. "Top surgery" finds changes that say mastectomy or chest reconstruction, and
+"puberty blockers" finds the drug names. A match is not a sign that the care is covered.</p>
 <p>The kind of plan is shown only when the policy's or insurer's name gives it.</p>
+<h2 id="version-on-a-date">Which version was up on a date</h2>
+<p>Each policy page lists the stretches of time its saved copies cover. Between the last copy of one version and the
+first copy of the next, which wording was on the insurer's site is not known, and the page says so. The version on the
+site is not always the one that applied to a claim; the printed effective date says when an insurer meant it to apply.</p>
 
 <h2 id="limits">What this site gets wrong</h2>
 <ul>
@@ -1042,6 +1052,8 @@ quotes do not cover can be missed.</p>
 <li>When a whole section is rewritten, a removed phrase can be shown beside an added phrase it did not become.
 Two numbers side by side do not always mean one replaced the other.</li>
 <li>If an insurer reverts to the exact text of an older version, that is not reported.</li>
+<li>The "Mentions" labels and everyday search words are a fixed word list. A term the list does not know, or a
+misspelling in the policy, is missed.</li>
 <li>Sections are recognized by their headings. An unusual heading can put background text under coverage wording.</li>
 <li>It covers the policies listed on the <a href="../policies/">policies page</a> and no others. Many insurers publish
 no separate hormone policy, so hormone coverage is thinner than surgery coverage.</li>

@@ -27,7 +27,7 @@ the top down.
 - [x] Set the repository variables `SITE_URL` (`https://coveragepolicywatch.org`), `REPO_URL`, `CONTACT_URL` and `PAGES_ENABLED` (`true`).
 - [x] Turn on GitHub Pages with the source set to GitHub Actions and the custom domain coveragepolicywatch.org. The `pages` workflow publishes from the saved ledger on each push to `main` and after each daily read.
 - [x] Move the daily read to AWS (`ops/README.md`), with the GitHub App `coverage-policy-watch-bot` making the pushes (December 18, 2026).
-- [ ] Confirm the failure-alert subscription: click the link in the "AWS Notification - Subscription Confirmation" email sent to hello@coveragepolicywatch.org.
+- [x] Confirm the failure-alert subscription (December 18, 2026). A test alert was sent and forwarded.
 - [x] Turn on private vulnerability reporting.
 
 ## Check the content
@@ -37,6 +37,6 @@ the top down.
 
 ## Go public
 
-- [ ] Before going public, set Actions to require approval for workflow runs from all outside collaborators (Settings, Actions, General). The private policy copies live in the Actions cache, and an unapproved fork pull request could read them.
-- [ ] Make the repository public.
+- [x] Set Actions to require approval for workflow runs from all outside collaborators. The private policy copies are no longer in GitHub at all; they live in the AWS bucket.
+- [x] Make the repository public.
 - [ ] Watch the first three daily runs: each policy's status, the new ledger entries, and the deployed site.

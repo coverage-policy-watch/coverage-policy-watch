@@ -38,7 +38,10 @@ the project's GitHub App, so no person's account is named on them.
   and a CloudWatch alarm that sends to it when no run has succeeded for 26
   hours (each successful run records the metric
   `CoveragePolicyWatch/DailyReadSucceeded`). The alarm also catches a run that
-  never started. The address must confirm the subscription once.
+  never started. The address must confirm the subscription once. The
+  emailed link opens an AWS page with a "Confirm subscription" button; opening
+  the link alone does not confirm it. Check with `aws sns list-subscriptions`:
+  a confirmed one shows a full ARN, not `PendingConfirmation`.
 
 The GitHub App's id and private key are stored by hand in SSM Parameter Store
 as `/coveragepolicywatch/github-app/id` and
