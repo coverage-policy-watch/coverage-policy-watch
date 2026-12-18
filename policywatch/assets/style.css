@@ -224,3 +224,12 @@ footer.site a { margin-right: 1.25rem; }
 }
 
 .redline .row { display: block; font-family: var(--ours); font-size: 0.82rem; color: var(--muted); margin-bottom: 0.3rem; }
+
+/* Citation (F6) and version on a date (F3) */
+.cite-text { white-space: pre-wrap; font: inherit; font-size: 0.92rem; background: var(--sheet); border: 1px solid var(--rule); padding: 0.75rem 1rem; max-width: 46rem; overflow-wrap: anywhere; }
+button.copy { min-height: 2.75rem; }
+.when { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin: 0.5rem 0 1rem; }
+.when input { min-height: 2.75rem; }
+.when .answer { flex-basis: 100%; margin: 0; font-weight: 600; }
+#versions tr.hit th, #versions tr.hit td { background: var(--warn-bg); }
+@media print { button.copy, .when { display: none; } }

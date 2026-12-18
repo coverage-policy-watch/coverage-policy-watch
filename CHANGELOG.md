@@ -16,6 +16,16 @@ happened. See `docs/OPERATIONS.md`.
   push to `main` and after each daily read, without reading any insurer.
 - The daily read runs as a scheduled task in AWS (`ops/`), keeps the private
   copies in a private bucket, and pushes the ledger as a GitHub App.
+- Search in everyday words: "top surgery" also finds mastectomy, and "puberty
+  blockers" finds the drug names. The search box says a match is not coverage.
+- "Mentions" labels on each change (age or minors, letters or assessments,
+  states, and kinds of care), a filter by them, and a `labels` column in the
+  downloads. They look only at the changed words and never say what a change
+  does.
+- "Cite the copies" on each change and policy page, with a copy button. It
+  cites the insurer's documents and archive copies, not this site.
+- "Which version on a date?" on each policy page. It says "not known" before
+  the oldest copy, after the last read, and between versions.
 
 - Daily reading of 67 public insurer medical policies on gender-affirming
   care, listed in `sources.json`.

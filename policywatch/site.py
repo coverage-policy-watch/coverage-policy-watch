@@ -168,6 +168,81 @@ def topics(change: dict) -> list[str]:
     return [own] + [topic for topic in mentions(change) if topic != own]
 
 
+# Everyday names for care, and the words insurers print for it. Used two ways:
+# a search for the everyday words also finds the printed ones (F1), and the
+# names label what a change mentions (F2). A match says the words are there,
+# never that the care is covered.
+CARE_TERMS = [
+    ("top surgery", "top surgery chest surgery",
+     r"mastectom|chest (?:reconstruction|masculiniz|wall contour)|reduction mamm|breast reduction"),
+    ("breast augmentation", "breast augmentation breast implants top surgery",
+     r"augmentation mamm|breast augmentation|breast implant|mammaplasty"),
+    ("bottom surgery", "bottom surgery genital surgery",
+     r"vaginoplast|phalloplast|metoidioplast|vulvoplast|scrotoplast|orchiectom|penectom|vaginectom|clitoroplast"
+     r"|labiaplast|urethroplast|genital (?:surgery|reconstruction)"),
+    ("hysterectomy", "hysterectomy", r"hysterectom|oophorectom"),
+    ("facial surgery", "facial feminization ffs face surgery facial surgery",
+     r"facial|rhinoplast|genioplast|mentoplast|forehead|brow lift|cheek|mandib|malar|blepharoplast"),
+    ("tracheal shave", "tracheal shave adam s apple", r"chondrolaryngoplast|thyroid cartilage|tracheal shav"),
+    ("voice surgery", "voice surgery voice feminization", r"glottoplast|laryngoplast|voice (?:surgery|modification|feminiz)|vocal (?:cord|fold)"),
+    ("hair removal", "hair removal laser electrolysis", r"electrolysis|hair removal|laser hair"),
+    ("puberty blockers", "puberty blockers blockers",
+     r"pubert|gnrh|gonadotropin[- ]releasing|leuprol|lupron|triptorelin|triptodur|histrelin|supprelin|fensolvi|eligard|goserelin|zoladex"),
+    ("testosterone", "testosterone hrt hormone therapy androgel depo-testosterone xyosted", r"testosterone"),
+    ("estrogen", "estrogen estradiol hrt hormone therapy estrace", r"estrogen|estradiol"),
+    ("anti-androgens", "anti-androgens anti androgens spironolactone spiro", r"spironolactone|anti-?androgen|bicalutamide|finasteride"),
+]
+_CARE = [(name, words, re.compile(pattern, re.I)) for name, words, pattern in CARE_TERMS]
+
+_STATES = (
+    "Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware Florida Georgia Hawaii Idaho Illinois Indiana "
+    "Iowa Kansas Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska "
+    "Nevada Ohio Oklahoma Oregon Pennsylvania Tennessee Texas Utah Vermont Virginia Washington Wisconsin Wyoming"
+).split() + ["New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Rhode Island",
+             "South Carolina", "South Dakota", "West Virginia", "District of Columbia"]
+_STATE = re.compile(r"\b(" + "|".join(sorted(_STATES, key=len, reverse=True)) + r")\b")
+# Labels a reader filters by. Each says only that the changed words mention it.
+MENTION_LABELS = {
+    "age": ("age or minors", re.compile(
+        r"\bunder (?:the )?(?:age (?:of )?)?1[0-9]\b|\byounger than 1[0-9]\b|\b1[0-9] years\b|\bage (?:of )?1[0-9]\b|\baged? 1[0-9]\b"
+        r"|\bminors?\b|adolescen|pediatric|\bchildren\b|\byouth\b", re.I)),
+    "letters": ("letters or assessments", re.compile(
+        r"\bletters?\b|\breferral|mental health (?:professional|provider|clinician)|psychiatr|psycholog|qualified health"
+        r"|\bassessment\b|\bevaluation\b", re.I)),
+    "state": ("a state", _STATE),
+}
+
+
+def _changed_words(change: dict) -> str:
+    return " ".join(text for edit in change["edits"] for mark, text in edit["parts"] if mark != "=")
+
+
+def mention_labels(change: dict) -> list[tuple[str, str]]:
+    """(slug, words) for what the added or removed words mention. Never says what a change does."""
+    words = _changed_words(change)
+    found = []
+    for slug, (label, pattern) in MENTION_LABELS.items():
+        hits = pattern.findall(words)
+        if not hits:
+            continue
+        if slug == "state":
+            states = list(dict.fromkeys(hits))
+            found.append((slug, _and(states) if len(states) <= 3 else f"{len(states)} states"))
+        else:
+            found.append((slug, label))
+    found += [(re.sub(r"[^a-z]+", "-", name), name) for name, _, pattern in _CARE if pattern.search(words)]
+    return found
+
+
+def _and(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def mentions_line(change: dict) -> str:
+    labels = [label for _, label in mention_labels(change)]
+    return f" The changed words mention: {'; '.join(labels)}." if labels else ""
+
+
 def change_item(change: dict, reviews: dict, root: str, heading: str = "h3", show_policy: bool = True) -> str:
     review = reviews.get(change["key"])
     link = f"{root}changes/{change['key']}/"
@@ -194,20 +269,19 @@ def change_item(change: dict, reviews: dict, root: str, heading: str = "h3", sho
         more = "Open this change"
     else:
         more = "Nothing is quoted. See where to find the edits"
-    also = "".join(f" Also mentions {_ALSO[topic]}." for topic in topics(change)[1:])
     body.append(f'<p class="more"><a href="{link}">{more}</a></p>')
-    body.append(f'<p class="tally">{escape(counts_line(change)).capitalize()}.{also}</p>')
+    body.append(f'<p class="tally">{escape(counts_line(change)).capitalize()}.{escape(mentions_line(change))}</p>')
     return (
         f'<article class="change" data-insurer="{escape(_company(change["insurer"]))}" data-kind="{change["kind"]}" '
         f'data-checked="{"yes" if review else "no"}" data-year="{when(change)[0]}" '
-        f'data-topic="{" ".join(topics(change))}" data-key="{change["key"]}">'
+        f'data-topic="{" ".join(topics(change))}" data-mentions="{" ".join(dict.fromkeys(s for s, _ in mention_labels(change)))}" '
+        f'data-key="{change["key"]}">'
         f'<p class="when">{escape(dated(change))}</p>'
         f'<div class="what"><{heading}><a href="{link}">{name}</a></{heading}>{"".join(body)}</div>'
         "</article>"
     )
 
 
-_ALSO = {"surgery": "surgery or procedures", "hormones": "hormones or puberty suppression"}
 _TOPIC_OF: dict[str, str] = {}  # policy id -> topic, filled in by write()
 
 
@@ -218,6 +292,9 @@ def search_index(changes, reviews) -> dict[str, str]:
         words = [change["insurer"], change["title"], (reviews.get(change["key"]) or {}).get("summary", "")]
         for edit in change["edits"]:
             words += [edit.get("row", "")] + [text for _, text in edit["parts"]]
+        text = " ".join(words + change["notes"])
+        # Everyday words find the printed ones: "top surgery" finds "mastectomy".
+        words.append(" | ".join(everyday for _, everyday, pattern in _CARE if pattern.search(text)))
         index[change["key"]] = re.sub(r"\s+", " ", " ".join(words + change["notes"])).lower()
     return index
 
@@ -539,6 +616,10 @@ def page_changes(policies, changes, reviews, config, now) -> str:
     years = sorted({when(c)[0] for c in changes}, reverse=True)
     options = "".join(f'<option value="{escape(v)}">{escape(label)}</option>' for label, v in insurers)
     year_options = "".join(f"<option>{y}</option>" for y in years)
+    seen = {slug: label for c in changes for slug, label in mention_labels(c)}
+    fixed = [(s, MENTION_LABELS[s][0]) for s in MENTION_LABELS if s in seen]
+    care = [(re.sub(r"[^a-z]+", "-", name), name) for name, _, _ in _CARE if re.sub(r"[^a-z]+", "-", name) in seen]
+    mention_options = "".join(f'<option value="{s}">{escape(label)}</option>' for s, label in fixed + care)
     chart = timeline(
         [p for p in policies if any(c["id"] == p["id"] for c in changes)], changes, "../", now,
         "One dot is one change. Select an insurer to list only its changes. Insurers with no recorded change are left out.",
@@ -554,10 +635,12 @@ def page_changes(policies, changes, reviews, config, now) -> str:
 <label>Insurer <select name="insurer"><option value="">All insurers</option>{options}</select></label>
 <label>About <select name="topic"><option value="">Surgery and hormones</option><option value="surgery">Surgery and procedures</option><option value="hormones">Hormones and puberty suppression</option></select></label>
 <label>Year <select name="year"><option value="">All years</option>{year_options}</select></label>
+<label>Mentions <select name="mentions" aria-describedby="m-hint"><option value="">Anything</option>{mention_options}</select></label>
 <label>Show <select name="show"><option value="">Everything</option><option value="criteria">Coverage wording only</option>{'<option value="checked">Double-checked only</option>' if reviews else ""}</select></label>
 <label>Search names and quoted text <input type="search" name="q" autocomplete="off" aria-describedby="q-hint"></label>
 <button type="reset">Clear filters</button>
-<p id="q-hint" class="hint">Your search words are not sent anywhere or added to the page address.</p>
+<p id="m-hint" class="hint">"Mentions" looks only at the words that were added or removed. It can miss things, and a mention does not say what the change does.</p>
+<p id="q-hint" class="hint">Everyday words work too: "top surgery" also finds mastectomy, and "puberty blockers" finds the drug names. A match means the words appear in a change, not that the care is covered. Your search words are not sent anywhere or added to the page address.</p>
 </form>
 <p id="shown" class="shown" role="status" aria-live="polite"></p>
 <p class="key">{KEY}</p>
@@ -609,6 +692,9 @@ def page_change(change, policy, reviews, config) -> str:
             '<p class="status">Found by software, not checked further. Read both copies before you rely on it; '
             "a table that was only rearranged can show up as edits.</p>"
         )
+    if mention_labels(change):
+        parts.append(f'<p class="tally">{escape(mentions_line(change).strip())} This is a word match. It can miss things '
+                     "and does not say what the change does.</p>")
     notes = whole_notes(change)
     if notes:
         parts.append("<h2>What the insurer says it changed</h2>")
@@ -646,6 +732,7 @@ def page_change(change, policy, reviews, config) -> str:
         f'<li><a href="{archive_link(change["url"], change["previous_ts"])}">Copy from before</a>: '
         f"the Internet Archive's copy nearest {_day(change['previous_ts'])}</li>{after_link}</ul>"
     )
+    parts.append(cite_box(change_citation(change), change["url"] if change["origin"] == "live" else None, root))
     parts.append("<h2>Where the edits fell</h2>" + bars(change))
     parts.append(
         '<h2>Dates printed on each copy</h2><div class="scroll"><table><thead><tr><td></td><th scope="col">Before</th>'
@@ -658,6 +745,98 @@ def page_change(change, policy, reviews, config) -> str:
     return shell(
         f"{change['insurer']}: {dated(change)}", "\n".join(parts), root, config, description, f"changes/{change['key']}/"
     )
+
+
+def _printed_phrase(meta: dict | None) -> str:
+    """The dates an insurer printed on a version, as words: "effective 01/01/2026, last reviewed 05/02/2026"."""
+    meta = meta or {}
+    found = [f"{label} {meta[key]}" for key, label in (("effective", "effective"), ("last_review", "last reviewed")) if meta.get(key)]
+    return ", ".join(found)
+
+
+def cite_box(lines: list[str], save_url: str | None, root: str) -> str:
+    """F6: a citation of the insurer's copies, ready to paste. It cites the copies, not this site's comparison."""
+    text = "\n".join(lines)
+    save = (
+        f'<p class="hint">The insurer\'s address shows only its newest version. To keep a copy of this exact version, '
+        f'<a href="https://web.archive.org/save/{escape(save_url)}">ask the Internet Archive to save it now</a>.</p>'
+        if save_url else ""
+    )
+    return (
+        '<section class="cite" aria-labelledby="cite-h"><h2 id="cite-h">Cite the copies</h2>'
+        "<p>This cites the insurer's documents and the saved copies, not this site's comparison.</p>"
+        f'<pre id="cite-text" class="cite-text">{escape(text)}</pre>'
+        '<p><button type="button" class="copy" data-copy="cite-text" hidden>Copy citation</button> '
+        f'<span class="copied" role="status" aria-live="polite"></span></p>{save}'
+        f'<script src="{root}cite.js" defer></script></section>'
+    )
+
+
+def change_citation(change: dict) -> list[str]:
+    printed = _printed_phrase(change["meta_after"])
+    lines = [f'{change["insurer"]}. "{change["title"]}."' + (f" Version {printed}." if printed else "")]
+    if change["origin"] == "live":
+        lines.append(f"Read from the insurer's site on {_day(change['seen_ts'])}: {change['url']}")
+    else:
+        lines.append(f"Internet Archive copy saved {_day(change['seen_ts'])}: {archive_link(change['url'], change['seen_ts'])}")
+    before = _printed_phrase(change["meta_before"])
+    lines.append(
+        f"Earlier version{f' ({before})' if before else ''}: Internet Archive copy nearest {_day(change['previous_ts'])}: "
+        f"{archive_link(change['url'], change['previous_ts'])}"
+    )
+    return lines
+
+
+def version_rows(policy: dict, mine: list[dict]) -> list[dict]:
+    """F3: what the saved copies show for each stretch of time, oldest first, with the gaps between versions.
+
+    A version is known from the first copy that shows it to the last one that does. Between the last copy of
+    one version and the first copy of the next, which wording was up is not known.
+    """
+    ordered = sorted(mine, key=lambda c: c["seen_ts"])
+    start = policy.get("first_ts")
+    meta = ordered[0]["meta_before"] if ordered else policy.get("meta")
+    rows = []
+    for change in ordered:
+        if start and change["previous_ts"] >= start:
+            rows.append({"kind": "version", "from": start, "to": change["previous_ts"], "meta": meta})
+        rows.append({"kind": "gap", "from": change["previous_ts"], "to": change["seen_ts"], "change": change})
+        start, meta = change["seen_ts"], change["meta_after"]
+    end = policy.get("last_ok_ts") or policy.get("latest_ts")
+    if start and end and end >= start:
+        rows.append({"kind": "version", "from": start, "to": end, "meta": meta})
+    return rows
+
+
+def versions_section(policy: dict, mine: list[dict], root: str) -> str:
+    rows = version_rows(policy, mine)
+    if not rows:
+        return ""
+    cells = []
+    for row in rows:
+        span = _day(row["from"]) if row["from"][:8] == row["to"][:8] else f"{_day(row['from'])} to {_day(row['to'])}"
+        if row["kind"] == "version":
+            printed = _printed_phrase(row["meta"])
+            what = f"One version{f', printed {escape(printed)}' if printed else ', no printed dates found'}. " \
+                   f'<a href="{archive_link(policy["url"], row["from"])}">Internet Archive copy nearest {_day(row["from"])}</a>'
+        else:
+            what = (f'Changed somewhere in this stretch. Which wording was up is not known. '
+                    f'<a href="{root}changes/{row["change"]["key"]}/">See the change</a>')
+        cells.append(
+            f'<tr data-kind="{row["kind"]}" data-from="{row["from"][:8]}" data-to="{row["to"][:8]}">'
+            f'<th scope="row">{span}</th><td>{what}</td></tr>'
+        )
+    first, last = rows[0]["from"][:8], rows[-1]["to"][:8]
+    return f"""<section class="versions" aria-labelledby="versions-h"><h2 id="versions-h">Which version on a date?</h2>
+<form class="when" id="when" hidden><label for="when-date">Date</label>
+<input type="date" id="when-date" min="{first[:4]}-{first[4:6]}-{first[6:]}">
+<p class="answer" id="when-out" role="status" aria-live="polite"></p></form>
+<div class="scroll"><table id="versions"><thead><tr><th scope="col">Dates</th><th scope="col">What the saved copies show</th></tr></thead>
+<tbody>{"".join(cells)}</tbody></table></div>
+<p class="hint">This is the version that was on the insurer's site, not the date it took effect for a claim; look at the
+printed effective date for that. Copies are spot checks: between two copies with the same wording, a short-lived version
+could be missed. Before {_day(first)} and after {_day(last)}, this site does not know.</p>
+<script src="{root}when.js" defer></script></section>"""
 
 
 def _read_status(policy: dict, now: dt.datetime) -> str:
@@ -752,9 +931,16 @@ def page_policy(policy, changes, reviews, config, now) -> str:
             "<p>No change has been recorded for this policy. Either the wording has not changed since this site "
             "started reading it, or no earlier copy exists to compare with.</p>"
         )
+    parts.append(versions_section(policy, mine, root))
     parts.append(
         NEXT.format(read=f'<a href="{escape(policy["url"])}">Open the current policy</a> and read it yourself.', thp=THP)
     )
+    if policy.get("last_ok_ts"):
+        printed = _printed_phrase(policy.get("meta"))
+        parts.append(cite_box(
+            [f'{policy["insurer"]}. "{policy["title"]}."' + (f" Version {printed}." if printed else ""),
+             f"Read from the insurer's site on {_day(policy['last_ok_ts'])}: {policy['url']}"],
+            policy["url"], root))
     parts.append(
         "<h2>Follow this policy</h2><p>Paste this address into a feed reader to hear about new changes: "
         '<a href="feed.xml">feed for this policy</a>.</p>'
@@ -893,6 +1079,7 @@ DICTIONARY = (
     ("plan_type", "Medicaid, Medicare Advantage or Commercial, only when the name of the insurer or policy says so. Empty means not stated."),
     ("subject", "The policy's own subject: surgery or hormones."),
     ("mentions", "Care named in the quoted words that changed: surgery, hormones, both or neither. A word match, not a judgment."),
+    ("labels", "What the added or removed words mention, separated by semicolons: age or minors, letters or assessments, states, and kinds of care such as top surgery. A word match that can miss things. It does not say what the change does."),
     ("dated_by, printed_date", "Which date the insurer printed on the new version, and that date as printed. Empty when none was found or it did not move."),
     ("copy_before, copy_after", "When the two compared copies were saved (YYYYMMDD)."),
     ("long_gap", "Yes when the copies are more than 180 days apart, so versions in between may be missing."),
@@ -979,7 +1166,7 @@ def changes_csv(changes, reviews, config) -> str:
         review = reviews.get(c["key"])
         writer.writerow(
             [c["key"], c["insurer"], c["title"], plan_type(c), _TOPIC_OF.get(c["id"], "surgery"), " and ".join(mentions(c)),
-             label, printed, c["previous_ts"][:8], c["seen_ts"][:8], "yes" if long_gap(c) else "no",
+             "; ".join(lab for _, lab in mention_labels(c)), label, printed, c["previous_ts"][:8], c["seen_ts"][:8], "yes" if long_gap(c) else "no",
              c["counts"]["criteria"], checks.get(review and review.get("by"), "double-checked"),
              review["summary"] if review else "", _page_address(c, config), c["url"]]
         )
@@ -1011,7 +1198,8 @@ def write(out: Path, policies, changes, reviews, config, now: dt.datetime) -> in
         "feed.xml": atom(changes, reviews, config, "Coverage Policy Watch: all changes", "feed.xml"),
         "search.json": json.dumps(search_index(changes, reviews), ensure_ascii=False),
         "data/changes.json": json.dumps(
-            [{**c, "page": _page_address(c, config), "plan_type": plan_type(c), "mentions": mentions(c)} for c in changes], indent=1, ensure_ascii=False),
+            [{**c, "page": _page_address(c, config), "plan_type": plan_type(c), "mentions": mentions(c),
+              "labels": [lab for _, lab in mention_labels(c)]} for c in changes], indent=1, ensure_ascii=False),
         "data/policies.json": json.dumps([{**p, "plan_type": plan_type(p)} for p in policies], indent=1, ensure_ascii=False),
         "data/changes.csv": changes_csv(changes, reviews, config),
         "robots.txt": "User-agent: *\nAllow: /\n"

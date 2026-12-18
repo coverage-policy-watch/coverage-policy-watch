@@ -667,5 +667,53 @@ class Site(unittest.TestCase):
             self.assertEqual(loads, [], page)
 
 
+def _feature_change(parts, **extra):
+    base = {"key": "x-20260101", "id": "x", "insurer": "Example", "title": "Policy", "url": "https://example.org/p.pdf",
+            "seen_ts": "20260301000000", "previous_ts": "20260101000000", "origin": "live", "version_date": None,
+            "meta_before": {"effective": "01/01/2025"}, "meta_after": {"effective": "03/01/2026", "last_review": "02/15/2026"},
+            "kind": "criteria", "counts": {"criteria": 1}, "edits": [{"parts": parts, "edits": 1}], "notes": []}
+    return {**base, **extra}
+
+
+class Features(unittest.TestCase):
+    def test_labels_come_from_changed_words_only(self):
+        change = _feature_change([["=", "Members under age 18 in Colorado"], ["+", "need a letter from a mental health professional"]])
+        self.assertEqual([s for s, _ in site.mention_labels(change)], ["letters"])
+
+    def test_labels_name_states_and_care(self):
+        change = _feature_change([["-", "In Oregon and Utah, members under 18 may have a mastectomy"]])
+        labels = dict(site.mention_labels(change))
+        self.assertEqual(labels["state"], "Oregon and Utah")
+        self.assertEqual(labels["age"], "age or minors")
+        self.assertIn("top-surgery", labels)
+
+    def test_many_states_are_counted(self):
+        change = _feature_change([["+", "Ohio Iowa Texas Utah"]])
+        self.assertEqual(dict(site.mention_labels(change))["state"], "4 states")
+
+    def test_everyday_words_find_printed_words(self):
+        index = site.search_index([_feature_change([["+", "subcutaneous mastectomy"], ["-", "leuprolide"]])], {})
+        text = index["x-20260101"]
+        self.assertIn("top surgery", text)
+        self.assertIn("puberty blockers", text)
+        self.assertNotIn("bottom surgery", text)
+
+    def test_citation_cites_copies(self):
+        lines = site.change_citation(_feature_change([["+", "x"]]))
+        self.assertIn('Example. "Policy." Version effective 03/01/2026, last reviewed 02/15/2026.', lines[0])
+        self.assertIn("https://example.org/p.pdf", lines[1])
+        self.assertIn("web.archive.org/web/20260101000000/", lines[2])
+
+    def test_versions_leave_gaps_unknown(self):
+        policy = {"first_ts": "20251201000000", "last_ok_ts": "20260401000000", "meta": {}, "url": "u"}
+        rows = site.version_rows(policy, [_feature_change([["+", "x"]])])
+        self.assertEqual([(r["kind"], r["from"][:8], r["to"][:8]) for r in rows], [
+            ("version", "20251201", "20260101"), ("gap", "20260101", "20260301"), ("version", "20260301", "20260401")])
+
+    def test_versions_without_changes(self):
+        policy = {"first_ts": "20251201000000", "last_ok_ts": "20260401000000", "meta": {"effective": "1/1/2025"}, "url": "u"}
+        self.assertEqual([r["kind"] for r in site.version_rows(policy, [])], ["version"])
+
+
 if __name__ == "__main__":
     unittest.main()

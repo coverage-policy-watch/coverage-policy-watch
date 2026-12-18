@@ -6,7 +6,7 @@
   var items = Array.prototype.slice.call(feed.querySelectorAll(".change"));
   var shown = document.getElementById("shown");
   var none = document.getElementById("none");
-  var fields = ["insurer", "topic", "year", "show", "q"];
+  var fields = ["insurer", "topic", "mentions", "year", "show", "q"];
 
   var index = null; // searchable text of each change, loaded the first time someone searches
   var asked = false;
@@ -46,6 +46,7 @@
       var ok =
         (!state.insurer || data.insurer === state.insurer) &&
         (!state.topic || data.topic.split(" ").indexOf(state.topic) !== -1) &&
+        (!state.mentions || data.mentions.split(" ").indexOf(state.mentions) !== -1) &&
         (!state.year || data.year === state.year) &&
         (state.show !== "criteria" || data.kind === "criteria") &&
         (state.show !== "checked" || data.checked === "yes") &&
