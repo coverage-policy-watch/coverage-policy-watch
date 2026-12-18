@@ -98,4 +98,8 @@ if [ "$health" -ne 0 ]; then
   echo "at least one policy has not been read for 3 days (health exit $health)" >&2
   exit 1
 fi
+# The heartbeat: an alarm emails the project if this metric is missing for
+# 26 hours, which also catches runs that never started.
+aws cloudwatch put-metric-data --namespace CoveragePolicyWatch \
+  --metric-name DailyReadSucceeded --value 1 --unit Count
 echo "done"

@@ -33,9 +33,12 @@ the project's GitHub App, so no person's account is named on them.
   scheduler (start that task only).
 - A security group that allows outbound traffic only.
 - An EventBridge Scheduler schedule `coveragepolicywatch-daily` at 13:23 UTC.
-- With `ALERT_EMAIL` set: an SNS topic and an EventBridge rule that email that
-  address when a run ends with a non-zero exit code. The address must confirm
-  the subscription once.
+- With `ALERT_EMAIL` set: an SNS topic that emails that address, an
+  EventBridge rule that sends to it when a run ends with a non-zero exit code,
+  and a CloudWatch alarm that sends to it when no run has succeeded for 26
+  hours (each successful run records the metric
+  `CoveragePolicyWatch/DailyReadSucceeded`). The alarm also catches a run that
+  never started. The address must confirm the subscription once.
 
 The GitHub App's id and private key are stored by hand in SSM Parameter Store
 as `/coveragepolicywatch/github-app/id` and

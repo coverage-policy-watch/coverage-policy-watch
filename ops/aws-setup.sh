@@ -47,6 +47,7 @@ $AWS iam put-role-policy --role-name $TASK_ROLE --policy-name daily --policy-doc
   {Effect:"Allow",Action:["s3:ListBucket"],Resource:"arn:aws:s3:::\($b)"},
   {Effect:"Allow",Action:["s3:GetObject","s3:PutObject"],Resource:"arn:aws:s3:::\($b)/state/*"},
   {Effect:"Allow",Action:["ssm:GetParameter"],Resource:"arn:aws:ssm:\($r):\($a):parameter\($p)/*"},
+  {Effect:"Allow",Action:["cloudwatch:PutMetricData"],Resource:"*",Condition:{StringEquals:{"cloudwatch:namespace":"CoveragePolicyWatch"}}},
   {Effect:"Allow",Action:["kms:Decrypt"],Resource:"*",Condition:{StringEquals:{"kms:ViaService":"ssm.\($r).amazonaws.com"}}}]}')"
 role $SCHED_ROLE scheduler.amazonaws.com
 $AWS iam put-role-policy --role-name $SCHED_ROLE --policy-name run-task --policy-document "$(jq -n --arg a $ACCT --arg r $REGION --arg f $FAMILY --arg e $EXEC_ROLE --arg t $TASK_ROLE '{Version:"2012-10-17",Statement:[
@@ -103,7 +104,14 @@ if [[ -n "$ALERT_EMAIL" ]]; then
     detail:{clusterArn:[$c],lastStatus:["STOPPED"],containers:{exitCode:[{"anything-but":0}]}}}')" >/dev/null
   $AWS events put-targets --rule ${NAME}-daily-failed --targets "$(jq -n --arg t $TOPIC '[{Id:"email",Arn:$t,
     InputTransformer:{InputPathsMap:{reason:"$.detail.stoppedReason",code:"$.detail.containers[0].exitCode",task:"$.detail.taskArn"},
-    InputTemplate:"\"The Coverage Policy Watch daily read failed (exit <code>, <reason>). Task: <task>. Read the log group /coveragepolicywatch/daily.\""}}]')" >/dev/null
+    InputTemplate:"\"The Coverage Policy Watch daily read failed (exit <code>, <reason>). Task: <task>. Read the log group /coveragepolicywatch/daily.\""}}]')" >/dev/null  # Heartbeat: alarm when no run has succeeded for 26 hours. This catches a
+  # run that never started, hung, or was skipped, which the rule above cannot.
+  $AWS cloudwatch put-metric-alarm --alarm-name ${NAME}-daily-missing \
+    --alarm-description "No successful Coverage Policy Watch daily read for 26 hours. Check the schedule and the log group /coveragepolicywatch/daily." \
+    --namespace CoveragePolicyWatch --metric-name DailyReadSucceeded --statistic Sum \
+    --period 3600 --evaluation-periods 26 --datapoints-to-alarm 26 --threshold 1 \
+    --comparison-operator LessThanThreshold --treat-missing-data breaching \
+    --alarm-actions $TOPIC --ok-actions $TOPIC
 fi
 
 echo "== run once now:"
