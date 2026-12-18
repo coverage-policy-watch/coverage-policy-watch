@@ -10,7 +10,7 @@ the top down.
 - [x] Create a project email address with no personal name in it: hello@coveragepolicywatch.org, set as `contact_url` (December 17, 2026). Any address at coveragepolicywatch.org is forwarded once Amazon has verified the domain and the forwarding address. Replies sent from a personal mailbox still show that address.
 - [x] Register a web address: coveragepolicywatch.org, registered December 17, 2026, with the owner's details hidden from public lookup.
 - [x] Create the GitHub organization `coverage-policy-watch` on the free plan, with no public members, contact hello@coveragepolicywatch.org, and the name and website filled in (December 17, 2026). Its default Pages address is coverage-policy-watch.github.io.
-- [ ] Before the first commit, set the repository's commit author to the project: `git config user.name "Coverage Policy Watch"` and `git config user.email hello@coveragepolicywatch.org`, inside the repository only. Commits signed with a key on a personal GitHub account show that account as the signer, so leave this repository's commits unsigned or sign them with a key that belongs to no personal account. No file in the project has one now, but the account that owns the repository, the default GitHub Pages address and the commit author would. If `contact_url` is empty, the site's contact link goes to that repository.
+- [x] Set the repository's commit author to the project, unsigned: `git config user.name "Coverage Policy Watch"`, `git config user.email hello@coveragepolicywatch.org` and `git config commit.gpgsign false`, inside the repository only (December 17, 2026). Commits signed with a key on a personal GitHub account would show that account as the signer. A fresh clone needs these three lines again. No file in the project has one now, but the account that owns the repository, the default GitHub Pages address and the commit author would. If `contact_url` is empty, the site's contact link goes to that repository.
 - [ ] Read "What to do next" on a change page. It is general advice and nobody with legal training has checked it.
 - [ ] Try one change page with a screen reader.
 - [ ] Have a person compare at least ten changes, from different insurers, with both copies.
@@ -21,7 +21,7 @@ the top down.
 
 ## Set up the repository
 
-- [ ] Create the GitHub repository, private first.
+- [x] Create the GitHub repository, private first: coverage-policy-watch/coverage-policy-watch (December 17, 2026). The daily `watch` workflow is turned off (`gh workflow enable watch.yml` turns it on); CI is on.
 - [ ] Set the repository variable `SITE_URL` to the public address, with `https://` and no trailing slash.
 - [ ] Set the repository variable `REPO_URL` to the repository's address.
 - [ ] Set the repository variable `CONTACT_URL` to `mailto:hello@coveragepolicywatch.org`, or leave it empty to use `config.json`.
