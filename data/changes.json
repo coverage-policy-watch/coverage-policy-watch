@@ -1,5 +1,73 @@
 [
   {
+    "key": "wps-pum-250-0039-20261219",
+    "id": "wps-pum-250-0039",
+    "insurer": "WPS Health Insurance",
+    "title": "Gender Dysphoria Treatment (PUM 250-0039)",
+    "url": "https://www.wpshealth.com/resources/files/treatment-of-gender-dysphoria.pdf",
+    "seen_ts": "20261219132600",
+    "previous_ts": "20261218132549",
+    "origin": "live",
+    "version_date": [
+      "effective",
+      "01/01/2027"
+    ],
+    "meta_before": {
+      "effective": "03/01/2026",
+      "last_review": null,
+      "next_review": null
+    },
+    "meta_after": {
+      "effective": "01/01/2027",
+      "last_review": null,
+      "next_review": null
+    },
+    "kind": "criteria",
+    "counts": {
+      "criteria": 2,
+      "background": 0,
+      "codes": 0,
+      "references": 0,
+      "dates": 9,
+      "other": 0
+    },
+    "edits": [
+      {
+        "row": "",
+        "parts": [
+          [
+            "=",
+            "Medical Guideline Committee Approval"
+          ],
+          [
+            "-",
+            "Effective Date"
+          ]
+        ],
+        "edits": 1
+      },
+      {
+        "row": "",
+        "parts": [
+          [
+            "=",
+            "there are any exclusions or other benefit limitations applicable to these services."
+          ],
+          [
+            "+",
+            "In addition, coverage for treatment of gender dysphoria, including gender reassignment surgery and related services, may be subject to applicable state and/or federal laws, regulations, or mandates. This medical guideline will be applied in accordance with applicable legal requirements."
+          ],
+          [
+            "=",
+            "This guideline is based on the World Professional Association for Transgender Health"
+          ]
+        ],
+        "edits": 1
+      }
+    ],
+    "notes": []
+  },
+  {
     "key": "centene-cp-phar-175-20261217",
     "id": "centene-cp-phar-175",
     "insurer": "Centene (Superior HealthPlan)",
