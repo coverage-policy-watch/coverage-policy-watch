@@ -9,16 +9,16 @@
       "last_review": "09/08/2026",
       "next_review": "07/08/2027"
     },
-    "latest_ts": "20261224132452",
+    "latest_ts": "20261225132433",
     "first_ts": "20240120140221",
     "first_meta": {
       "effective": "05/14/2002",
       "last_review": "11/27/2023",
       "next_review": "07/11/2024"
     },
-    "last_ok_ts": "20261224132452",
+    "last_ok_ts": "20261225132433",
     "check": {
-      "ts": "20261224132452",
+      "ts": "20261225132433",
       "status": "ok",
       "detail": ""
     }
@@ -33,16 +33,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132452",
+    "latest_ts": "20261225132434",
     "first_ts": "20240114104944",
     "first_meta": {
       "effective": "July 1, 2023",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132452",
+    "last_ok_ts": "20261225132434",
     "check": {
-      "ts": "20261224132453",
+      "ts": "20261225132434",
       "status": "ok",
       "detail": ""
     }
@@ -57,16 +57,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132454",
+    "latest_ts": "20261225132435",
     "first_ts": "20240509023559",
     "first_meta": {
       "effective": "May 1, 2024",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132454",
+    "last_ok_ts": "20261225132435",
     "check": {
-      "ts": "20261224132454",
+      "ts": "20261225132436",
       "status": "ok",
       "detail": ""
     }
@@ -82,16 +82,16 @@
       "last_review": null,
       "next_review": "1/15/2027"
     },
-    "latest_ts": "20261224132454",
+    "latest_ts": "20261225132436",
     "first_ts": "20240519200705",
     "first_meta": {
       "effective": "1/15/2024",
       "last_review": null,
       "next_review": "1/15/2025"
     },
-    "last_ok_ts": "20261224132454",
+    "last_ok_ts": "20261225132436",
     "check": {
-      "ts": "20261224132455",
+      "ts": "20261225132436",
       "status": "ok",
       "detail": ""
     }
@@ -107,16 +107,16 @@
       "last_review": "11/10/2022",
       "next_review": null
     },
-    "latest_ts": "20261224132455",
+    "latest_ts": "20261225132436",
     "first_ts": "20240214184409",
     "first_meta": {
       "effective": "01/04/2023",
       "last_review": "11/10/2022",
       "next_review": null
     },
-    "last_ok_ts": "20261224132455",
+    "last_ok_ts": "20261225132436",
     "check": {
-      "ts": "20261224132456",
+      "ts": "20261225132437",
       "status": "ok",
       "detail": ""
     }
@@ -131,16 +131,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132457",
+    "latest_ts": "20261225132438",
     "first_ts": "20240205185450",
     "first_meta": {
       "effective": null,
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132457",
+    "last_ok_ts": "20261225132438",
     "check": {
-      "ts": "20261224132457",
+      "ts": "20261225132438",
       "status": "ok",
       "detail": ""
     }
@@ -155,16 +155,16 @@
       "last_review": "Oct. 12, 2026",
       "next_review": null
     },
-    "latest_ts": "20261224132458",
+    "latest_ts": "20261225132439",
     "first_ts": "20240127173222",
     "first_meta": {
       "effective": "Oct. 1, 2023",
       "last_review": "Sept. 12, 2023",
       "next_review": null
     },
-    "last_ok_ts": "20261224132458",
+    "last_ok_ts": "20261225132439",
     "check": {
-      "ts": "20261224132500",
+      "ts": "20261225132440",
       "status": "ok",
       "detail": ""
     }
@@ -179,16 +179,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132500",
+    "latest_ts": "20261225132440",
     "first_ts": "20240119191856",
     "first_meta": {
       "effective": null,
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132500",
+    "last_ok_ts": "20261225132440",
     "check": {
-      "ts": "20261224132501",
+      "ts": "20261225132441",
       "status": "ok",
       "detail": ""
     }
@@ -203,16 +203,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132502",
+    "latest_ts": "20261225132441",
     "first_ts": "20250122003601",
     "first_meta": {
       "effective": "1/1/25",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132502",
+    "last_ok_ts": "20261225132441",
     "check": {
-      "ts": "20261224132502",
+      "ts": "20261225132442",
       "status": "ok",
       "detail": ""
     }
@@ -227,16 +227,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132503",
+    "latest_ts": "20261225132443",
     "first_ts": "20261217175601",
     "first_meta": {
       "effective": "April 1, 2024",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132503",
+    "last_ok_ts": "20261225132443",
     "check": {
-      "ts": "20261224132504",
+      "ts": "20261225132443",
       "status": "ok",
       "detail": ""
     }
@@ -251,16 +251,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132505",
+    "latest_ts": "20261225132444",
     "first_ts": "20240517175254",
     "first_meta": {
       "effective": null,
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132505",
+    "last_ok_ts": "20261225132444",
     "check": {
-      "ts": "20261224132505",
+      "ts": "20261225132444",
       "status": "ok",
       "detail": ""
     }
@@ -275,16 +275,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132506",
+    "latest_ts": "20261225132445",
     "first_ts": "20240626102019",
     "first_meta": {
       "effective": "November 22, 2023",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132506",
+    "last_ok_ts": "20261225132445",
     "check": {
-      "ts": "20261224132506",
+      "ts": "20261225132445",
       "status": "ok",
       "detail": ""
     }
@@ -299,16 +299,16 @@
       "last_review": "02/26/2026",
       "next_review": null
     },
-    "latest_ts": "20261224132506",
+    "latest_ts": "20261225132445",
     "first_ts": "20250716153756",
     "first_meta": {
       "effective": "06/01/2025",
       "last_review": "03/28/2025",
       "next_review": null
     },
-    "last_ok_ts": "20261224132506",
+    "last_ok_ts": "20261225132445",
     "check": {
-      "ts": "20261224132506",
+      "ts": "20261225132445",
       "status": "ok",
       "detail": ""
     }
@@ -323,16 +323,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132507",
+    "latest_ts": "20261225132446",
     "first_ts": "20251223002949",
     "first_meta": {
       "effective": null,
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132507",
+    "last_ok_ts": "20261225132446",
     "check": {
-      "ts": "20261224132507",
+      "ts": "20261225132446",
       "status": "ok",
       "detail": ""
     }
@@ -347,16 +347,16 @@
       "last_review": "11/2026",
       "next_review": "11/2027"
     },
-    "latest_ts": "20261224132508",
+    "latest_ts": "20261225132447",
     "first_ts": "20261217175608",
     "first_meta": {
       "effective": "12/1/2026",
       "last_review": "11/2026",
       "next_review": "11/2027"
     },
-    "last_ok_ts": "20261224132508",
+    "last_ok_ts": "20261225132447",
     "check": {
-      "ts": "20261224132508",
+      "ts": "20261225132447",
       "status": "ok",
       "detail": ""
     }
@@ -371,16 +371,16 @@
       "last_review": "07/26",
       "next_review": null
     },
-    "latest_ts": "20261224132509",
+    "latest_ts": "20261225132447",
     "first_ts": "20240306200646",
     "first_meta": {
       "effective": null,
       "last_review": "08/23",
       "next_review": null
     },
-    "last_ok_ts": "20261224132509",
+    "last_ok_ts": "20261225132447",
     "check": {
-      "ts": "20261224132509",
+      "ts": "20261225132448",
       "status": "ok",
       "detail": ""
     }
@@ -396,16 +396,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132509",
+    "latest_ts": "20261225132448",
     "first_ts": "20261217182832",
     "first_meta": {
       "effective": "December 1, 2024",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132509",
+    "last_ok_ts": "20261225132448",
     "check": {
-      "ts": "20261224132509",
+      "ts": "20261225132448",
       "status": "ok",
       "detail": ""
     }
@@ -421,16 +421,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132510",
+    "latest_ts": "20261225132448",
     "first_ts": "20241209174333",
     "first_meta": {
       "effective": null,
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132510",
+    "last_ok_ts": "20261225132448",
     "check": {
-      "ts": "20261224132510",
+      "ts": "20261225132448",
       "status": "ok",
       "detail": ""
     }
@@ -447,16 +447,16 @@
       "last_review": "10/14/2026",
       "next_review": "07/22/2027"
     },
-    "latest_ts": "20261224132510",
+    "latest_ts": "20261225132448",
     "first_ts": "20240214154357",
     "first_meta": {
       "effective": "04/27/2001",
       "last_review": "07/14/2023",
       "next_review": "01/25/2024"
     },
-    "last_ok_ts": "20261224132510",
+    "last_ok_ts": "20261225132448",
     "check": {
-      "ts": "20261224132511",
+      "ts": "20261225132449",
       "status": "ok",
       "detail": ""
     }
@@ -473,16 +473,16 @@
       "last_review": "07/09/2026",
       "next_review": "04/22/2027"
     },
-    "latest_ts": "20261224132512",
+    "latest_ts": "20261225132450",
     "first_ts": "20240414042951",
     "first_meta": {
       "effective": "07/27/2001",
       "last_review": "07/14/2023",
       "next_review": "04/25/2024"
     },
-    "last_ok_ts": "20261224132512",
+    "last_ok_ts": "20261225132450",
     "check": {
-      "ts": "20261224132512",
+      "ts": "20261225132450",
       "status": "ok",
       "detail": ""
     }
@@ -499,16 +499,16 @@
       "last_review": "07/08/2026",
       "next_review": "04/22/2027"
     },
-    "latest_ts": "20261224132513",
+    "latest_ts": "20261225132451",
     "first_ts": "20240301164906",
     "first_meta": {
       "effective": "08/05/1999",
       "last_review": "07/14/2023",
       "next_review": "04/25/2023"
     },
-    "last_ok_ts": "20261224132513",
+    "last_ok_ts": "20261225132451",
     "check": {
-      "ts": "20261224132513",
+      "ts": "20261225132451",
       "status": "ok",
       "detail": ""
     }
@@ -525,16 +525,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132514",
+    "latest_ts": "20261225132452",
     "first_ts": "20240914132414",
     "first_meta": {
       "effective": "November 1, 2023",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132514",
+    "last_ok_ts": "20261225132452",
     "check": {
-      "ts": "20261224132514",
+      "ts": "20261225132452",
       "status": "ok",
       "detail": ""
     }
@@ -551,16 +551,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132515",
+    "latest_ts": "20261225132453",
     "first_ts": "20240509025301",
     "first_meta": {
       "effective": "November 1, 2023",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132515",
+    "last_ok_ts": "20261225132453",
     "check": {
-      "ts": "20261224132516",
+      "ts": "20261225132454",
       "status": "ok",
       "detail": ""
     }
@@ -577,16 +577,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132516",
+    "latest_ts": "20261225132455",
     "first_ts": "20241204230516",
     "first_meta": {
       "effective": "July 1, 2024",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132516",
+    "last_ok_ts": "20261225132455",
     "check": {
-      "ts": "20261224132517",
+      "ts": "20261225132455",
       "status": "ok",
       "detail": ""
     }
@@ -603,16 +603,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132517",
+    "latest_ts": "20261225132455",
     "first_ts": "20240330200123",
     "first_meta": {
       "effective": "2/15/2024",
       "last_review": null,
       "next_review": "2/15/2025"
     },
-    "last_ok_ts": "20261224132517",
+    "last_ok_ts": "20261225132455",
     "check": {
-      "ts": "20261224132517",
+      "ts": "20261225132455",
       "status": "ok",
       "detail": ""
     }
@@ -629,16 +629,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132518",
+    "latest_ts": "20261225132456",
     "first_ts": "20240330200155",
     "first_meta": {
       "effective": "3/1/2024",
       "last_review": null,
       "next_review": "3/1/2025"
     },
-    "last_ok_ts": "20261224132518",
+    "last_ok_ts": "20261225132456",
     "check": {
-      "ts": "20261224132518",
+      "ts": "20261225132456",
       "status": "ok",
       "detail": ""
     }
@@ -655,16 +655,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132520",
+    "latest_ts": "20261225132458",
     "first_ts": "20240621101738",
     "first_meta": {
       "effective": "6/1/2024",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132520",
+    "last_ok_ts": "20261225132458",
     "check": {
-      "ts": "20261224132520",
+      "ts": "20261225132458",
       "status": "ok",
       "detail": ""
     }
@@ -681,16 +681,16 @@
       "last_review": "02/21/2025",
       "next_review": null
     },
-    "latest_ts": "20261224132520",
+    "latest_ts": "20261225132458",
     "first_ts": "20240228194902",
     "first_meta": {
       "effective": "01/22/2024",
       "last_review": "12/11/2023",
       "next_review": null
     },
-    "last_ok_ts": "20261224132520",
+    "last_ok_ts": "20261225132458",
     "check": {
-      "ts": "20261224132520",
+      "ts": "20261225132458",
       "status": "ok",
       "detail": ""
     }
@@ -707,16 +707,16 @@
       "last_review": "08/15/2025",
       "next_review": null
     },
-    "latest_ts": "20261224132522",
+    "latest_ts": "20261225132500",
     "first_ts": "20240701175559",
     "first_meta": {
       "effective": "10/23/2023",
       "last_review": "09/11/2023",
       "next_review": null
     },
-    "last_ok_ts": "20261224132522",
+    "last_ok_ts": "20261225132500",
     "check": {
-      "ts": "20261224132522",
+      "ts": "20261225132500",
       "status": "ok",
       "detail": ""
     }
@@ -733,16 +733,16 @@
       "last_review": "Nov. 23, 2026",
       "next_review": null
     },
-    "latest_ts": "20261224132522",
+    "latest_ts": "20261225132500",
     "first_ts": "20260625211137",
     "first_meta": {
       "effective": "Apr. 1, 2026",
       "last_review": "Mar. 23, 2026",
       "next_review": null
     },
-    "last_ok_ts": "20261224132522",
+    "last_ok_ts": "20261225132500",
     "check": {
-      "ts": "20261224132523",
+      "ts": "20261225132501",
       "status": "ok",
       "detail": ""
     }
@@ -759,16 +759,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132523",
+    "latest_ts": "20261225132501",
     "first_ts": "20261217182847",
     "first_meta": {
       "effective": null,
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132523",
+    "last_ok_ts": "20261225132501",
     "check": {
-      "ts": "20261224132524",
+      "ts": "20261225132501",
       "status": "ok",
       "detail": ""
     }
@@ -785,16 +785,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132525",
+    "latest_ts": "20261225132503",
     "first_ts": "20250915095619",
     "first_meta": {
       "effective": null,
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132525",
+    "last_ok_ts": "20261225132503",
     "check": {
-      "ts": "20261224132525",
+      "ts": "20261225132503",
       "status": "ok",
       "detail": ""
     }
@@ -811,16 +811,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132526",
+    "latest_ts": "20261225132503",
     "first_ts": "20240719020917",
     "first_meta": {
       "effective": null,
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132526",
+    "last_ok_ts": "20261225132503",
     "check": {
-      "ts": "20261224132526",
+      "ts": "20261225132503",
       "status": "ok",
       "detail": ""
     }
@@ -837,16 +837,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132527",
+    "latest_ts": "20261225132505",
     "first_ts": "20261217182851",
     "first_meta": {
       "effective": null,
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132527",
+    "last_ok_ts": "20261225132505",
     "check": {
-      "ts": "20261224132527",
+      "ts": "20261225132505",
       "status": "ok",
       "detail": ""
     }
@@ -863,16 +863,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132529",
+    "latest_ts": "20261225132506",
     "first_ts": "20261217182852",
     "first_meta": {
       "effective": null,
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132529",
+    "last_ok_ts": "20261225132506",
     "check": {
-      "ts": "20261224132529",
+      "ts": "20261225132506",
       "status": "ok",
       "detail": ""
     }
@@ -889,16 +889,16 @@
       "last_review": "4/16/2026",
       "next_review": null
     },
-    "latest_ts": "20261224132529",
+    "latest_ts": "20261225132507",
     "first_ts": "20260715072709",
     "first_meta": {
       "effective": null,
       "last_review": "4/16/2026",
       "next_review": null
     },
-    "last_ok_ts": "20261224132529",
+    "last_ok_ts": "20261225132507",
     "check": {
-      "ts": "20261224132529",
+      "ts": "20261225132507",
       "status": "ok",
       "detail": ""
     }
@@ -915,16 +915,16 @@
       "last_review": "01/15/2026",
       "next_review": null
     },
-    "latest_ts": "20261224132530",
+    "latest_ts": "20261225132508",
     "first_ts": "20260715074540",
     "first_meta": {
       "effective": null,
       "last_review": "01/15/2026",
       "next_review": null
     },
-    "last_ok_ts": "20261224132530",
+    "last_ok_ts": "20261225132508",
     "check": {
-      "ts": "20261224132530",
+      "ts": "20261225132508",
       "status": "ok",
       "detail": ""
     }
@@ -939,16 +939,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132531",
+    "latest_ts": "20261225132509",
     "first_ts": "20261217182856",
     "first_meta": {
       "effective": "9/24",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132531",
+    "last_ok_ts": "20261225132509",
     "check": {
-      "ts": "20261224132531",
+      "ts": "20261225132509",
       "status": "ok",
       "detail": ""
     }
@@ -963,16 +963,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132532",
+    "latest_ts": "20261225132509",
     "first_ts": "20261217182858",
     "first_meta": {
       "effective": "12/11/2026",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132532",
+    "last_ok_ts": "20261225132509",
     "check": {
-      "ts": "20261224132532",
+      "ts": "20261225132509",
       "status": "ok",
       "detail": ""
     }
@@ -989,16 +989,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132532",
+    "latest_ts": "20261225132510",
     "first_ts": "20261217183724",
     "first_meta": {
       "effective": "01/01/2026",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132532",
+    "last_ok_ts": "20261225132510",
     "check": {
-      "ts": "20261224132532",
+      "ts": "20261225132510",
       "status": "ok",
       "detail": ""
     }
@@ -1014,16 +1014,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132534",
+    "latest_ts": "20261225132511",
     "first_ts": "20240228170824",
     "first_meta": {
       "effective": "April 1, 2024",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132534",
+    "last_ok_ts": "20261225132511",
     "check": {
-      "ts": "20261224132534",
+      "ts": "20261225132511",
       "status": "ok",
       "detail": ""
     }
@@ -1039,16 +1039,16 @@
       "last_review": "10/2026",
       "next_review": "09/2027"
     },
-    "latest_ts": "20261224132535",
+    "latest_ts": "20261225132512",
     "first_ts": "20240523012824",
     "first_meta": {
       "effective": "01/01/2024",
       "last_review": "11/2023",
       "next_review": "09/2024"
     },
-    "last_ok_ts": "20261224132535",
+    "last_ok_ts": "20261225132512",
     "check": {
-      "ts": "20261224132535",
+      "ts": "20261225132512",
       "status": "ok",
       "detail": ""
     }
@@ -1064,16 +1064,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132535",
+    "latest_ts": "20261225132512",
     "first_ts": "20251109101229",
     "first_meta": {
       "effective": "August 19, 2025",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132535",
+    "last_ok_ts": "20261225132512",
     "check": {
-      "ts": "20261224132536",
+      "ts": "20261225132513",
       "status": "ok",
       "detail": ""
     }
@@ -1089,16 +1089,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132536",
+    "latest_ts": "20261225132513",
     "first_ts": "20260612022124",
     "first_meta": {
       "effective": "January 22, 2026",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132536",
+    "last_ok_ts": "20261225132513",
     "check": {
-      "ts": "20261224132537",
+      "ts": "20261225132513",
       "status": "ok",
       "detail": ""
     }
@@ -1116,16 +1116,16 @@
       "last_review": "04/2026",
       "next_review": null
     },
-    "latest_ts": "20261224132537",
+    "latest_ts": "20261225132513",
     "first_ts": "20251115190009",
     "first_meta": {
       "effective": null,
       "last_review": "08/2025",
       "next_review": null
     },
-    "last_ok_ts": "20261224132537",
+    "last_ok_ts": "20261225132513",
     "check": {
-      "ts": "20261224132537",
+      "ts": "20261225132513",
       "status": "ok",
       "detail": ""
     }
@@ -1142,16 +1142,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132538",
+    "latest_ts": "20261225132514",
     "first_ts": "20250708122835",
     "first_meta": {
       "effective": null,
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132538",
+    "last_ok_ts": "20261225132514",
     "check": {
-      "ts": "20261224132538",
+      "ts": "20261225132514",
       "status": "ok",
       "detail": ""
     }
@@ -1169,16 +1169,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132539",
+    "latest_ts": "20261225132514",
     "first_ts": "20241207214043",
     "first_meta": {
       "effective": null,
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132539",
+    "last_ok_ts": "20261225132514",
     "check": {
-      "ts": "20261224132539",
+      "ts": "20261225132514",
       "status": "ok",
       "detail": ""
     }
@@ -1196,16 +1196,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132539",
+    "latest_ts": "20261225132515",
     "first_ts": "20250613010250",
     "first_meta": {
       "effective": null,
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132539",
+    "last_ok_ts": "20261225132515",
     "check": {
-      "ts": "20261224132539",
+      "ts": "20261225132515",
       "status": "ok",
       "detail": ""
     }
@@ -1221,16 +1221,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132540",
+    "latest_ts": "20261225132519",
     "first_ts": "20250502054937",
     "first_meta": {
       "effective": null,
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132540",
+    "last_ok_ts": "20261225132519",
     "check": {
-      "ts": "20261224132540",
+      "ts": "20261225132519",
       "status": "ok",
       "detail": ""
     }
@@ -1246,16 +1246,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132540",
+    "latest_ts": "20261225132520",
     "first_ts": "20261217183736",
     "first_meta": {
       "effective": "4/1/2026",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132540",
+    "last_ok_ts": "20261225132520",
     "check": {
-      "ts": "20261224132540",
+      "ts": "20261225132520",
       "status": "ok",
       "detail": ""
     }
@@ -1271,16 +1271,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132540",
+    "latest_ts": "20261225132520",
     "first_ts": "20250219091611",
     "first_meta": {
       "effective": "May 9, 2023",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132540",
+    "last_ok_ts": "20261225132520",
     "check": {
-      "ts": "20261224132541",
+      "ts": "20261225132520",
       "status": "ok",
       "detail": ""
     }
@@ -1298,16 +1298,16 @@
       "last_review": "November 19, 2024",
       "next_review": null
     },
-    "latest_ts": "20261224132541",
+    "latest_ts": "20261225132521",
     "first_ts": "20261217184842",
     "first_meta": {
       "effective": "March 01, 2020",
       "last_review": "November 19, 2024",
       "next_review": null
     },
-    "last_ok_ts": "20261224132541",
+    "last_ok_ts": "20261225132521",
     "check": {
-      "ts": "20261224132541",
+      "ts": "20261225132521",
       "status": "ok",
       "detail": ""
     }
@@ -1323,16 +1323,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132542",
+    "latest_ts": "20261225132522",
     "first_ts": "20261217183739",
     "first_meta": {
       "effective": null,
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132542",
+    "last_ok_ts": "20261225132522",
     "check": {
-      "ts": "20261224132543",
+      "ts": "20261225132523",
       "status": "ok",
       "detail": ""
     }
@@ -1348,16 +1348,16 @@
       "last_review": "July 12, 2024",
       "next_review": null
     },
-    "latest_ts": "20261224132543",
+    "latest_ts": "20261225132523",
     "first_ts": "20251206003242",
     "first_meta": {
       "effective": null,
       "last_review": "July 12, 2024",
       "next_review": null
     },
-    "last_ok_ts": "20261224132543",
+    "last_ok_ts": "20261225132523",
     "check": {
-      "ts": "20261224132544",
+      "ts": "20261225132523",
       "status": "ok",
       "detail": ""
     }
@@ -1373,16 +1373,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132544",
+    "latest_ts": "20261225132523",
     "first_ts": "20261217183807",
     "first_meta": {
       "effective": "November 1, 2026",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132544",
+    "last_ok_ts": "20261225132523",
     "check": {
-      "ts": "20261224132544",
+      "ts": "20261225132523",
       "status": "ok",
       "detail": ""
     }
@@ -1398,16 +1398,16 @@
       "last_review": "6/26",
       "next_review": null
     },
-    "latest_ts": "20261224132544",
+    "latest_ts": "20261225132524",
     "first_ts": "20240416141557",
     "first_meta": {
       "effective": "11/09",
       "last_review": "2/23",
       "next_review": null
     },
-    "last_ok_ts": "20261224132544",
+    "last_ok_ts": "20261225132524",
     "check": {
-      "ts": "20261224132545",
+      "ts": "20261225132524",
       "status": "ok",
       "detail": ""
     }
@@ -1423,16 +1423,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132546",
+    "latest_ts": "20261225132525",
     "first_ts": "20241209074543",
     "first_meta": {
       "effective": null,
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132546",
+    "last_ok_ts": "20261225132525",
     "check": {
-      "ts": "20261224132546",
+      "ts": "20261225132525",
       "status": "ok",
       "detail": ""
     }
@@ -1448,16 +1448,16 @@
       "last_review": "6/24",
       "next_review": null
     },
-    "latest_ts": "20261224132547",
+    "latest_ts": "20261225132526",
     "first_ts": "20240209002717",
     "first_meta": {
       "effective": "12/2023",
       "last_review": "11/1/22",
       "next_review": null
     },
-    "last_ok_ts": "20261224132547",
+    "last_ok_ts": "20261225132526",
     "check": {
-      "ts": "20261224132547",
+      "ts": "20261225132526",
       "status": "ok",
       "detail": ""
     }
@@ -1473,16 +1473,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132548",
+    "latest_ts": "20261225132527",
     "first_ts": "20261217183811",
     "first_meta": {
       "effective": "May 22, 2026",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132548",
+    "last_ok_ts": "20261225132527",
     "check": {
-      "ts": "20261224132548",
+      "ts": "20261225132527",
       "status": "ok",
       "detail": ""
     }
@@ -1498,16 +1498,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132549",
+    "latest_ts": "20261225132528",
     "first_ts": "20250717035724",
     "first_meta": {
       "effective": null,
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132549",
+    "last_ok_ts": "20261225132528",
     "check": {
-      "ts": "20261224132549",
+      "ts": "20261225132528",
       "status": "ok",
       "detail": ""
     }
@@ -1523,16 +1523,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132549",
+    "latest_ts": "20261225132528",
     "first_ts": "20251211034929",
     "first_meta": {
       "effective": null,
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132549",
+    "last_ok_ts": "20261225132528",
     "check": {
-      "ts": "20261224132550",
+      "ts": "20261225132529",
       "status": "ok",
       "detail": ""
     }
@@ -1548,16 +1548,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132551",
+    "latest_ts": "20261225132530",
     "first_ts": "20261217183813",
     "first_meta": {
       "effective": "November 1, 2026",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132551",
+    "last_ok_ts": "20261225132530",
     "check": {
-      "ts": "20261224132551",
+      "ts": "20261225132530",
       "status": "ok",
       "detail": ""
     }
@@ -1573,16 +1573,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132551",
+    "latest_ts": "20261225132530",
     "first_ts": "20240603012913",
     "first_meta": {
       "effective": "January 1, 2024",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132551",
+    "last_ok_ts": "20261225132530",
     "check": {
-      "ts": "20261224132552",
+      "ts": "20261225132530",
       "status": "ok",
       "detail": ""
     }
@@ -1598,16 +1598,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132553",
+    "latest_ts": "20261225132532",
     "first_ts": "20241204233648",
     "first_meta": {
       "effective": "January 1, 2024",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132553",
+    "last_ok_ts": "20261225132532",
     "check": {
-      "ts": "20261224132553",
+      "ts": "20261225132532",
       "status": "ok",
       "detail": ""
     }
@@ -1623,16 +1623,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132554",
+    "latest_ts": "20261225132532",
     "first_ts": "20251223002908",
     "first_meta": {
       "effective": "11/01/2024",
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132554",
+    "last_ok_ts": "20261225132532",
     "check": {
-      "ts": "20261224132554",
+      "ts": "20261225132532",
       "status": "ok",
       "detail": ""
     }
@@ -1648,16 +1648,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132554",
+    "latest_ts": "20261225132533",
     "first_ts": "20240118054003",
     "first_meta": {
       "effective": null,
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132554",
+    "last_ok_ts": "20261225132533",
     "check": {
-      "ts": "20261224132554",
+      "ts": "20261225132533",
       "status": "ok",
       "detail": ""
     }
@@ -1673,16 +1673,16 @@
       "last_review": null,
       "next_review": null
     },
-    "latest_ts": "20261224132555",
+    "latest_ts": "20261225132534",
     "first_ts": "20250813223040",
     "first_meta": {
       "effective": null,
       "last_review": null,
       "next_review": null
     },
-    "last_ok_ts": "20261224132555",
+    "last_ok_ts": "20261225132534",
     "check": {
-      "ts": "20261224132555",
+      "ts": "20261225132534",
       "status": "ok",
       "detail": ""
     }
