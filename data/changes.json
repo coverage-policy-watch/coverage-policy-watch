@@ -68,6 +68,38 @@
     "notes": []
   },
   {
+    "key": "hcsc-sur717-001-20261231",
+    "id": "hcsc-sur717-001",
+    "insurer": "HCSC (Blue Cross Blue Shield of Illinois, Texas, Montana, New Mexico, Oklahoma)",
+    "title": "Gender Assignment Surgery and Gender Reassignment Surgery with Related Services (SUR717.001)",
+    "url": "https://medicalpolicy.bcbsil.com/content/dam/bcbs/medicalpolicy/pdf/surgery/SUR717.001_2026-01-01.pdf",
+    "seen_ts": "20261231132534",
+    "previous_ts": "20261230132529",
+    "origin": "live",
+    "version_date": null,
+    "meta_before": {
+      "effective": "01/01/2026",
+      "last_review": null,
+      "next_review": null
+    },
+    "meta_after": {
+      "effective": "01/01/2026",
+      "last_review": null,
+      "next_review": null
+    },
+    "kind": "codes",
+    "counts": {
+      "criteria": 0,
+      "background": 0,
+      "codes": 1,
+      "references": 0,
+      "dates": 0,
+      "other": 0
+    },
+    "edits": [],
+    "notes": []
+  },
+  {
     "key": "centene-cp-phar-175-20261217",
     "id": "centene-cp-phar-175",
     "insurer": "Centene (Superior HealthPlan)",
