@@ -68,6 +68,272 @@
     "notes": []
   },
   {
+    "key": "uhc-commercial-20270101",
+    "id": "uhc-commercial",
+    "insurer": "UnitedHealthcare",
+    "title": "Gender Dysphoria Treatment (Commercial)",
+    "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/gender-dysphoria-treatment.pdf",
+    "seen_ts": "20270101132508",
+    "previous_ts": "20261231132453",
+    "origin": "live",
+    "version_date": [
+      "effective",
+      "January 1, 2027"
+    ],
+    "meta_before": {
+      "effective": "October 1, 2026",
+      "last_review": null,
+      "next_review": null
+    },
+    "meta_after": {
+      "effective": "January 1, 2027",
+      "last_review": null,
+      "next_review": null
+    },
+    "kind": "criteria",
+    "counts": {
+      "criteria": 4,
+      "background": 0,
+      "codes": 6,
+      "references": 0,
+      "dates": 4,
+      "other": 0
+    },
+    "edits": [
+      {
+        "row": "",
+        "parts": [
+          [
+            "=",
+            "UnitedHealthcare Commercial and Individual Exchange Medical Policy Gender Dysphoria Treatment Policy Number:"
+          ],
+          [
+            "-",
+            "2026T0580V"
+          ],
+          [
+            "+",
+            "0145.UHC.NATL.MED.23"
+          ]
+        ],
+        "edits": 1
+      },
+      {
+        "row": "",
+        "parts": [
+          [
+            "=",
+            "Instructions for Use | Related Commercial/Individual Exchange Policies Botulinum Toxins A and B"
+          ],
+          [
+            "+",
+            "(for Commercial Only) Botulinum Toxins A and B (for Individual Exchange Only)"
+          ],
+          [
+            "=",
+            "Breast Reconstruction Breast Reduction Surgery Brow Ptosis and Eyelid Repair Cosmetic and"
+          ]
+        ],
+        "edits": 1
+      },
+      {
+        "row": "",
+        "parts": [
+          [
+            "=",
+            "Injection of fillers or neurotoxins [also refer to the Medical Benefit Drug"
+          ],
+          [
+            "-",
+            "Policy"
+          ],
+          [
+            "+",
+            "Policies"
+          ],
+          [
+            "=",
+            "titled Botulinum Toxins A and"
+          ],
+          [
+            "+",
+            "B (for Commercial Only) and Botulinum Toxins A and B (for Individual Exchange Only)]"
+          ],
+          [
+            "=",
+            "Face/forehead lift and/or neck tightening Facial bone remodeling Laser or electrolysis hair"
+          ]
+        ],
+        "edits": 2
+      }
+    ],
+    "notes": [
+      "Updated list of applicable CPT codes to reflect annual edits: Added 92662 Removed 92507 Revised description for 92508"
+    ]
+  },
+  {
+    "key": "uhc-testosterone-commercial-20270101",
+    "id": "uhc-testosterone-commercial",
+    "insurer": "UnitedHealthcare",
+    "title": "Testosterone Replacement or Supplementation, Commercial",
+    "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/testosterone-replacement-supp-therapy.pdf",
+    "seen_ts": "20270101132530",
+    "previous_ts": "20261231132518",
+    "origin": "live",
+    "version_date": [
+      "effective",
+      "January 1, 2027"
+    ],
+    "meta_before": {
+      "effective": "January 1, 2026",
+      "last_review": null,
+      "next_review": null
+    },
+    "meta_after": {
+      "effective": "January 1, 2027",
+      "last_review": null,
+      "next_review": null
+    },
+    "kind": "criteria",
+    "counts": {
+      "criteria": 2,
+      "background": 5,
+      "codes": 6,
+      "references": 6,
+      "dates": 14,
+      "other": 5
+    },
+    "edits": [
+      {
+        "row": "",
+        "parts": [
+          [
+            "=",
+            "and Dosing is in accordance with the"
+          ],
+          [
+            "-",
+            "United States Food and Drug Administration approved"
+          ]
+        ],
+        "edits": 1
+      },
+      {
+        "row": "",
+        "parts": [
+          [
+            "+",
+            "FDA-approved"
+          ],
+          [
+            "=",
+            "labeling; and Authorization will be for no more than 12 months Injectable"
+          ]
+        ],
+        "edits": 1
+      }
+    ],
+    "notes": [
+      "Revised medical necessity criteria for replacement therapy in conditions associated with a deficiency or absence of endogenous testosterone;",
+      "“Follow-up calculated free or bioavailable testosterone level drawn within the past 6 months for patients new to testosterone therapy (i.e., on therapy for less than one year), or 12 months for patients continuing testosterone therapy (i.e., on therapy for one year or longer), is within or below the normal male limits of the reporting lab” with “follow-up total serum testosterone … (110 more words)",
+      "Updated FDA, CMS, and References sections to reflect the most current information Archived previous policy version 2026D0076J"
+    ]
+  },
+  {
+    "key": "arkbcbs-2016024-20270101",
+    "id": "arkbcbs-2016024",
+    "insurer": "Arkansas Blue Cross and Blue Shield",
+    "title": "Gender Affirming Surgery (2016024)",
+    "url": "https://secure.arkansasbluecross.com/members/report.aspx?policyNumber=2016024",
+    "seen_ts": "20270101132551",
+    "previous_ts": "20261231132543",
+    "origin": "live",
+    "version_date": null,
+    "meta_before": {
+      "effective": null,
+      "last_review": null,
+      "next_review": null
+    },
+    "meta_after": {
+      "effective": null,
+      "last_review": null,
+      "next_review": null
+    },
+    "kind": "codes",
+    "counts": {
+      "criteria": 0,
+      "background": 0,
+      "codes": 1,
+      "references": 0,
+      "dates": 0,
+      "other": 0
+    },
+    "edits": [],
+    "notes": []
+  },
+  {
+    "key": "capbluecross-mp-1-144-20270101",
+    "id": "capbluecross-mp-1-144",
+    "insurer": "Capital Blue Cross",
+    "title": "Gender Affirming Surgery (MP 1.144)",
+    "url": "https://www.capbluecross.com/wps/wcm/connect/prod_nws.capblue.com29556/9d66518a-0b5d-4c37-ba3f-03bfdc59df19/medical-policy-1-144.pdf?MOD=AJPERES",
+    "seen_ts": "20270101132551",
+    "previous_ts": "20261231132543",
+    "origin": "live",
+    "version_date": [
+      "effective",
+      "1/1/2027"
+    ],
+    "meta_before": {
+      "effective": "4/1/2026",
+      "last_review": null,
+      "next_review": null
+    },
+    "meta_after": {
+      "effective": "1/1/2027",
+      "last_review": null,
+      "next_review": null
+    },
+    "kind": "criteria",
+    "counts": {
+      "criteria": 2,
+      "background": 6,
+      "codes": 3,
+      "references": 0,
+      "dates": 6,
+      "other": 0
+    },
+    "edits": [
+      {
+        "row": "",
+        "parts": [
+          [
+            "=",
+            "Blue Cross and subject to benefit variations. Please see additional information below."
+          ],
+          [
+            "+",
+            "CHIP: Medications and surgical procedures for children under 19 used for gender affirming care purposes (such as for the treatment of gender dysphoria) will no longer be covered under CHIP as of October 13, 2026."
+          ],
+          [
+            "=",
+            "FEP PPO: Refer to FEP Medical Policy Manual."
+          ],
+          [
+            "-",
+            "The FEP Medical Policy manual can be found at: https://www.fepblue.org/benefit-plans/medical-policies-and-utilization-management- guidelines/medical-policies"
+          ],
+          [
+            "=",
+            "D ESCRIPTION /B ACKGROUND Gender incongruence is defined as a condition in"
+          ]
+        ],
+        "edits": 2
+      }
+    ],
+    "notes": []
+  },
+  {
     "key": "hcsc-sur717-001-20261231",
     "id": "hcsc-sur717-001",
     "insurer": "HCSC (Blue Cross Blue Shield of Illinois, Texas, Montana, New Mexico, Oklahoma)",
